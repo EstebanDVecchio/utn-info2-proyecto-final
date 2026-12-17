@@ -24,13 +24,13 @@
         {
             "label": "Simulador: Ejecutar (Processing)",
             "type": "shell",
-            "command": "_JAVA_AWT_WM_NONREPARENTING=1 processing cli --sketch=${workspaceFolder}/simulador/SimuladorDronUI --output=${workspaceFolder}/simulador/SimuladorDronUI/out --force --run",
+            "command": "_JAVA_AWT_WM_NONREPARENTING=1 JAVA_TOOL_OPTIONS=\"-Djdk.lang.Process.launchMechanism=FORK\" processing cli --sketch=${workspaceFolder}/simulador/SimuladorDronUI --output=${workspaceFolder}/simulador/SimuladorDronUI/out --force --run",
             "problemMatcher": []
         },
         {
             "label": "Simulador: Abrir en Processing IDE",
             "type": "shell",
-            "command": "_JAVA_AWT_WM_NONREPARENTING=1 processing ${workspaceFolder}/simulador/SimuladorDronUI/SimuladorDronUI.pde",
+            "command": "_JAVA_AWT_WM_NONREPARENTING=1 JAVA_TOOL_OPTIONS=\"-Djdk.lang.Process.launchMechanism=FORK\" processing ${workspaceFolder}/simulador/SimuladorDronUI/SimuladorDronUI.pde",
             "problemMatcher": []
         }
     ]

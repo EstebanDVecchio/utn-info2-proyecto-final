@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "author": "UTN Info 2 - Controlador de Dron",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -260,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-breadboard",
+      "id": "bb1",
+      "top": 20,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joy_izq",
+      "top": 270,
+      "left": 20,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joy_der",
+      "top": 270,
+      "left": 230,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_vel",
+      "top": 290,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_verde",
+      "top": 100,
+      "left": 414,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_amarillo",
+      "top": 100,
+      "left": 472,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_rojo",
+      "top": 100,
+      "left": 530,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_verde",
+      "top": 140,
+      "left": 430,
+      "attrs": { "color": "green", "label": "G (D9)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_amarillo",
+      "top": 140,
+      "left": 488,
+      "attrs": { "color": "yellow", "label": "Y (D10)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_rojo",
+      "top": 140,
+      "left": 546,
+      "attrs": { "color": "red", "label": "R (D11)" }
+    }
+  ],
+  "connections": [
+    [ "uno:TX", "$serialMonitor:RX", "", [] ],
+    [ "uno:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "uno:5V", "bb1:tp.15", "red", [ "v35", "h-120" ] ],
+    [ "uno:GND.2", "bb1:tn.14", "black", [ "v45", "h-140" ] ],
+    [ "bb1:tp.1", "bb1:bp.1", "red", [ "h-18", "v155" ] ],
+    [ "bb1:tn.1", "bb1:bn.1", "black", [ "h-28", "v175" ] ],
+    [ "bb1:bp.25", "bb1:bp.26", "red", [ "v0" ] ],
+    [ "bb1:bn.25", "bb1:bn.26", "black", [ "v0" ] ],
+
+    [ "joy_izq:VCC", "bb1:bp.5", "red", [ "v20", "h-35", "v-205" ] ],
+    [ "joy_izq:GND", "bb1:bn.6", "black", [ "v30", "h-45", "v-205" ] ],
+    [ "joy_izq:VERT", "uno:A0", "blue", [ "v40", "h-85", "v-450", "h350" ] ],
+    [ "joy_izq:HORZ", "uno:A1", "cyan", [ "v50", "h-95", "v-460", "h370" ] ],
+    [ "joy_izq:SEL", "uno:2", "purple", [ "v60", "h-115", "v-720", "h480" ] ],
+
+    [ "joy_der:VCC", "bb1:bp.20", "red", [ "v20", "h-20", "v-205" ] ],
+    [ "joy_der:GND", "bb1:bn.21", "black", [ "v30", "h-30", "v-205" ] ],
+    [ "joy_der:VERT", "uno:A2", "green", [ "v40", "h140", "v-450", "h-40" ] ],
+    [ "joy_der:HORZ", "uno:A3", "orange", [ "v50", "h150", "v-460", "h-40" ] ],
+    [ "joy_der:SEL", "uno:3", "magenta", [ "v75", "h-335", "v-745", "h480" ] ],
+
+    [ "pot_vel:VCC", "bb1:bp.30", "red", [ "v20", "h-95", "v-195" ] ],
+    [ "pot_vel:GND", "bb1:bn.31", "black", [ "v30", "h-105", "v-195" ] ],
+    [ "pot_vel:SIG", "uno:A4", "gold", [ "v45", "h185", "v-445", "h-260" ] ],
+
+    [ "uno:9", "bb1:44t.a", "green", [ "v-25", "h195", "v300", "h-115" ] ],
+    [ "r_verde:1", "bb1:44t.e", "green", [ "v0" ] ],
+    [ "r_verde:2", "bb1:44b.f", "green", [ "v0" ] ],
+    [ "led_verde:A", "bb1:44b.j", "green", [ "v0" ] ],
+    [ "led_verde:C", "bb1:bn.36", "black", [ "v20", "h-5" ] ],
+
+    [ "uno:10", "bb1:50t.a", "yellow", [ "v-35", "h220", "v310", "h-75" ] ],
+    [ "r_amarillo:1", "bb1:50t.e", "yellow", [ "v0" ] ],
+    [ "r_amarillo:2", "bb1:50b.f", "yellow", [ "v0" ] ],
+    [ "led_amarillo:A", "bb1:50b.j", "yellow", [ "v0" ] ],
+    [ "led_amarillo:C", "bb1:bn.41", "black", [ "v20", "h-5" ] ],
+
+    [ "uno:11", "bb1:56t.a", "red", [ "v-45", "h245", "v320", "h-35" ] ],
+    [ "r_rojo:1", "bb1:56t.e", "red", [ "v0" ] ],
+    [ "r_rojo:2", "bb1:56b.f", "red", [ "v0" ] ],
+    [ "led_rojo:A", "bb1:56b.j", "red", [ "v0" ] ],
+    [ "led_rojo:C", "bb1:bn.46", "black", [ "v20", "h-5" ] ]
+  ],
+  "dependencies": {}
+}
