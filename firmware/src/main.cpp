@@ -1,20 +1,19 @@
-// main.cpp
-// Punto de entrada del firmware (PlatformIO).
-
 #include <Arduino.h>
 
 #include "alertas.h"
 #include "config.h"
 #include "controladorDron.h"
+#include "pantalla.h"
 
 namespace {
 unsigned long ultimoEnvioMs = 0;
-}  // namespace
+}
 
 void setup() {
   Serial.begin(BAUDIOS);
   inicializarControles();
   inicializarAlertas();
+  inicializarPantalla();
 }
 
 void loop() {
